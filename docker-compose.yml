@@ -1,0 +1,11 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "18611:18611"
+    environment:
+      PYTHONPATH: /app/src
+      LACQUER_DB_PATH: /tmp/urushi_lacquer.db
+    restart: unless-stopped
